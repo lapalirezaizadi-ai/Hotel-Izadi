@@ -2,10 +2,11 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import ContactMessage
+from .models import Contact, Product
 
 def about_view(request):
-    return render(request, 'about.html')
+    products = Product.objects.filter(is_available=True)
+    return render(request, 'about.html', {'products': products})
 
 def contact_view(request):
     error = None
@@ -18,7 +19,7 @@ def contact_view(request):
         if not name or not email or not message:
             error = 'لطفاً تمامی فیلدهای ستاره‌دار را تکمیل نمایید.'
         else:
-            ContactMessage.objects.create(
+            Contact.objects.create(
                 name=name,
                 email=email,
                 phone=phone,

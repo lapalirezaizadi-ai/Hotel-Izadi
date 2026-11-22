@@ -169,5 +169,25 @@
         </div>
     </div>
 
+    {% if products %}
+    <div style="margin-bottom: 36px;">
+        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 20px;">
+            محصولات و پکیج‌های اقامتی هتل
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+            {% for product in products %}
+            <div class="mdui-card" style="border-radius: 14px; padding: 22px; border: 1px solid #e2e8f0; background: #ffffff;">
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 8px;">{{ product.name }}</h3>
+                <p style="font-size: 13px; color: #64748b; line-height: 1.7; margin: 0 0 16px;">{{ product.description }}</p>
+                <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f5f9; padding-top: 12px;">
+                    <span style="font-size: 14px; font-weight: 800; color: #0284c7;">{{ product.price }} تومان</span>
+                    <span class="mdui-chip" style="height: 26px; line-height: 26px; font-size: 11px;">موجودی: {{ product.stock }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
 </div>
 {% endblock %}
