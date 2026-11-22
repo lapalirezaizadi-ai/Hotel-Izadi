@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block title %}درباره ما | هتل سنتی و هوشمند اصفهان{% endblock %}
+
+{% block content %}
+<div class="page-container">
+
+    <div class="mdui-card" style="border-radius: 16px; background: #0f172a; color: #ffffff; padding: 48px 36px; margin-bottom: 36px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);">
+        <div style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; font-size: 12px; font-weight: 700; margin-bottom: 16px;">
+            <i class="mdui-icon material-icons" style="font-size: 14px;">stars</i>
+            تلفیق اصالت کهن و فناوری روز
+        </div>
+        <h1 style="font-size: 28px; font-weight: 800; line-height: 1.4; margin: 0 0 16px;">
+            درباره هتل سنتی و هوشمند اصفهان
+        </h1>
+        <p style="font-size: 15px; line-height: 2; color: #cbd5e1; max-width: 820px; margin: 0 0 24px;">
+            ما در هتل سنتی و هوشمند اصفهان، مرز میان خاطره‌انگیزترین معماری عصر صفوی و پیشرفته‌ترین خدمات هتلداری الکترونیک را برداشته‌ایم. هدف ما فراهم آوردن اقامتی آرامش‌بخش، اصیل و خاطره‌انگیز در مجاورت میدان تاریخی نقش جهان و خیابان تاریخی چهارباغ عباسی است.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="{% url 'contact' %}" class="btn-register" style="background: #f59e0b; color: #0f172a !important; font-weight: 800;">
+                <i class="mdui-icon material-icons" style="font-size: 18px; color: #0f172a;">headset_mic</i>
+                ارتباط با پذیرش
+            </a>
+            <a href="{% url 'register' %}" class="btn-login" style="background: transparent; color: #ffffff !important; border-color: rgba(255,255,255,0.3);">
+                <i class="mdui-icon material-icons" style="font-size: 18px; color: #ffffff;">person_add</i>
+                عضویت در سامانه مهمانان
+            </a>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        <div class="mdui-card" style="border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; text-align: center; background: #ffffff;">
+            <div style="font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">۵۰+</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #334155;">اتاق و سوئیت سنتی</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">مجهز به سامانه‌های نوین رفاهی</div>
+        </div>
+
+        <div class="mdui-card" style="border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; text-align: center; background: #ffffff;">
+            <div style="font-size: 32px; font-weight: 800; color: #0284c7; margin-bottom: 6px;">۹۸٪</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #334155;">رضایت‌مندی مهمانان</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">بر اساس نظرسنجی‌های مسافران</div>
+        </div>
+
+        <div class="mdui-card" style="border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; text-align: center; background: #ffffff;">
+            <div style="font-size: 32px; font-weight: 800; color: #10b981; margin-bottom: 6px;">۲۴ / ۷</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #334155;">خدمات و پشتیبانی آنلاین</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">پاسخگویی سریع بخش پذیرش</div>
+        </div>
+
+        <div class="mdui-card" style="border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; text-align: center; background: #ffffff;">
+            <div style="font-size: 32px; font-weight: 800; color: #f59e0b; margin-bottom: 6px;">۱۲ سال</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #334155;">سابقه میزبانی درخشان</div>
+            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">پذیرایی از گردشگران داخلی و خارجی</div>
+        </div>
+    </div>
+
+    <div class="mdui-card" style="border-radius: 16px; padding: 32px; border: 1px solid #e2e8f0; background: #ffffff; margin-bottom: 36px;">
+        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 16px; display: flex; align-items: center; gap: 8px;">
+            <i class="mdui-icon material-icons" style="color: #f59e0b;">account_balance</i>
+            داستان ما؛ احیای خانه تاریخی در قلب اصفهان
+        </h2>
+        <p style="font-size: 14.5px; line-height: 2; color: #334155; margin: 0 0 16px;">
+            بنای اصلی این مجموعه، عمارتی باشکوه متعلق به اواخر دوره صفوی است که پس از سال‌ها مرمت اصولی زیر نظر اساتید برجسته میراث فرهنگی، حیاتی دوباره یافته است. ما در این مسیر از آجرکاری‌های سنتی، مقرنس‌های دست‌ساز، ارسی‌های هفت‌رنگ و حوض‌خانه لاجوردی ایرانی محافظت نموده‌ایم تا هر مهمان با ورود به صحن هتل، به ژرفای تاریخ هنر نصف جهان قدم بگذارد.
+        </p>
+        <p style="font-size: 14.5px; line-height: 2; color: #334155; margin: 0;">
+            با این حال، هدف ما تنها ساخت یک موزه سنتی نبوده است؛ بلکه با طراحی و پیاده‌سازی سامانه یکپارچه رزرواسیون و خدمات دیجیتال، فرآیند رزرو، ورود، سفارش خدمات داخل اتاق و ارتباط با پذیرش را به ساده‌ترین و هوشمندانه‌ترین شیوه ممکن ارتقا داده‌ایم.
+        </p>
+    </div>
+
+    <div style="margin-bottom: 36px;">
+        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 20px;">
+            ویژگی‌ها و مزایای برجسته اقامتگاه
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+            <div class="mdui-card" style="border-radius: 14px; padding: 24px; border: 1px solid #e2e8f0; background: #ffffff;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: #e0f2fe; color: #0369a1; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                    <i class="mdui-icon material-icons" style="font-size: 26px;">devices</i>
+                </div>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">خدمات آنلاین و بدون واسطه</h3>
+                <p style="font-size: 13.5px; line-height: 1.8; color: #64748b; margin: 0;">
+                    امکان مشاهده اطلاعات دقیق واحدها، ثبت‌نام آنلاین، ثبت درخواست‌های پشتیبانی و رزرواسیون قطعی بدون نیاز به مراجعه حضوری.
+                </p>
+            </div>
+
+            <div class="mdui-card" style="border-radius: 14px; padding: 24px; border: 1px solid #e2e8f0; background: #ffffff;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: #fef3c7; color: #b45309; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                    <i class="mdui-icon material-icons" style="font-size: 26px;">room_service</i>
+                </div>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">سفارش خدمات روم‌سرویس</h3>
+                <p style="font-size: 13.5px; line-height: 1.8; color: #64748b; margin: 0;">
+                    ارائه صبحانه سنتی اصفهان، نوشیدنی‌های اصیل ایرانی و خدمات نظافت اتاق با بالاترین استانداردهای بهداشتی و در کوتاه‌ترین زمان.
+                </p>
+            </div>
+
+            <div class="mdui-card" style="border-radius: 14px; padding: 24px; border: 1px solid #e2e8f0; background: #ffffff;">
+                <div style="width: 48px; height: 48px; border-radius: 12px; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                    <i class="mdui-icon material-icons" style="font-size: 26px;">near_me</i>
+                </div>
+                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 10px;">دسترسی پیاده به جاذبه‌ها</h3>
+                <p style="font-size: 13.5px; line-height: 1.8; color: #64748b; margin: 0;">
+                    فاصله کمتر از ۵ دقیقه پیاده‌روی تا میدان نقش جهان، کاخ چهلستون، عمارت عالی‌قاپو و بازارهای صنایع دستی اصفهان.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mdui-card" style="border-radius: 16px; padding: 32px; border: 1px solid #e2e8f0; background: #f8fafc; margin-bottom: 36px;">
+        <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 16px;">
+            رسالت، چشم‌انداز و منشور اخلاقی ما
+        </h2>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <i class="mdui-icon material-icons" style="color: #10b981; font-size: 22px; flex-shrink: 0;">check_circle</i>
+                <div style="font-size: 14px; line-height: 1.8; color: #334155;">
+                    <strong>احترام عمیق به مهمان‌نوازی اصیل ایرانی:</strong> تکریم مسافران گرامی و فراهم ساختن اقامتی سرشار از آرامش، امنیت و آسایش خاطر.
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <i class="mdui-icon material-icons" style="color: #10b981; font-size: 22px; flex-shrink: 0;">check_circle</i>
+                <div style="font-size: 14px; line-height: 1.8; color: #334155;">
+                    <strong>پاسداری از معماری و هویت ملی:</strong> حفاظت دقیق از بافت سنتی و انتقال فرهنگ و هنر والای صفوی به نسل‌های آینده و گردشگران بین‌المللی.
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                <i class="mdui-icon material-icons" style="color: #10b981; font-size: 22px; flex-shrink: 0;">check_circle</i>
+                <div style="font-size: 14px; line-height: 1.8; color: #334155;">
+                    <strong>شفافیت و سهولت دیجیتال:</strong> حذف فرآیندهای سنتی کاغذی و ارتقای شفافیت کامل در ثبت سفارشات و ارتباط مستقیم با کادر پذیرش.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 36px;">
+        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 20px;">
+            کادر اجرایی و مدیریت هتل
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+            <div class="mdui-card" style="border-radius: 14px; padding: 20px; border: 1px solid #e2e8f0; background: #ffffff; display: flex; align-items: center; gap: 16px;">
+                <div style="width: 52px; height: 52px; border-radius: 50%; background: #0f172a; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0;">
+                    ع
+                </div>
+                <div>
+                    <strong style="font-size: 15px; color: #0f172a; display: block;">علیرضا ایزدی</strong>
+                    <span style="font-size: 12px; color: #64748b;">مدیریت عامل و توسعه فناوری</span>
+                </div>
+            </div>
+
+            <div class="mdui-card" style="border-radius: 14px; padding: 20px; border: 1px solid #e2e8f0; background: #ffffff; display: flex; align-items: center; gap: 16px;">
+                <div style="width: 52px; height: 52px; border-radius: 50%; background: #0284c7; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0;">
+                    م
+                </div>
+                <div>
+                    <strong style="font-size: 15px; color: #0f172a; display: block;">مریم صادقی</strong>
+                    <span style="font-size: 12px; color: #64748b;">سرپرست پذیرش و ارتباط با مهمانان</span>
+                </div>
+            </div>
+
+            <div class="mdui-card" style="border-radius: 14px; padding: 20px; border: 1px solid #e2e8f0; background: #ffffff; display: flex; align-items: center; gap: 16px;">
+                <div style="width: 52px; height: 52px; border-radius: 50%; background: #f59e0b; color: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0;">
+                    ح
+                </div>
+                <div>
+                    <strong style="font-size: 15px; color: #0f172a; display: block;">امیرحسین بابایی</strong>
+                    <span style="font-size: 12px; color: #64748b;">مسئول امور هماهنگی و خدمات اقامتی</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

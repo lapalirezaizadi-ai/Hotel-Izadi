@@ -1,0 +1,120 @@
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
+from django.contrib import messages
+from .models import ContactMessage
+
+def about_view(request):
+    return render(request, 'about.html')
+
+def contact_view(request):
+    error = None
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('tel', '').strip()
+        message = request.POST.get('message', '').strip()
+
+        if not name or not email or not message:
+            error = 'لطفاً تمامی فیلدهای ستاره‌دار را تکمیل نمایید.'
+        else:
+            ContactMessage.objects.create(
+                name=name,
+                email=email,
+                phone=phone,
+                message=message
+            )
+            messages.success(request, 'پیام شما با موفقیت ارسال شد و به زودی با شما تماس خواهیم گرفت.')
+            return redirect('contact')
+
+    return render(request, 'contact.html', {'error': error})
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('about')
+
+    error = None
+    username_input = ''
+
+    if request.method == 'POST':
+        username_input = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+
+        if not username_input or not password:
+            error = 'لطفاً نام کاربری و رمز عبور را وارد کنید.'
+        else:
+            target_username = username_input
+            if '@' in username_input:
+                user_by_email = User.objects.filter(email__iexact=username_input).first()
+                if user_by_email:
+                    target_username = user_by_email.username
+
+            user = authenticate(request, username=target_username, password=password)
+            if user is not None:
+                login(request, user)
+                messages.success(request, f'خوش آمدید، {user.get_full_name() or user.username} عزیز.')
+                next_url = request.POST.get('next') or request.GET.get('next')
+                if next_url:
+                    return redirect(next_url)
+                return redirect('about')
+            else:
+                error = 'نام کاربری یا رمز عبور اشتباه است.'
+
+    return render(request, 'login.html', {
+        'error': error,
+        'username': username_input
+    })
+
+def register_view(request):
+    if request.user.is_authenticated:
+        return redirect('about')
+
+    error = None
+    full_name = ''
+    username = ''
+    email = ''
+
+    if request.method == 'POST':
+        full_name = request.POST.get('full_name', '').strip()
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        confirm_password = request.POST.get('confirm_password', '')
+
+        if not full_name or not username or not email or not password:
+            error = 'تمامی فیلدها الزامی هستند.'
+        elif password != confirm_password:
+            error = 'رمز عبور و تکرار آن یکسان نیستند.'
+        elif len(password) < 6:
+            error = 'رمز عبور باید حداقل ۶ کاراکتر باشد.'
+        elif User.objects.filter(username__iexact=username).exists():
+            error = 'این نام کاربری قبلاً ثبت شده است.'
+        elif User.objects.filter(email__iexact=email).exists():
+            error = 'این آدرس ایمیل قبلاً ثبت شده است.'
+        else:
+            name_parts = full_name.split(' ', 1)
+            first_name = name_parts[0]
+            last_name = name_parts[1] if len(name_parts) > 1 else ''
+
+            user = User.objects.create_user(
+                username=username,
+                email=email,
+                password=password,
+                first_name=first_name,
+                last_name=last_name
+            )
+            login(request, user)
+            messages.success(request, f'ثبت‌نام شما با موفقیت انجام شد. خوش آمدید، {full_name} عزیز.')
+            return redirect('about')
+
+    return render(request, 'register.html', {
+        'error': error,
+        'full_name': full_name,
+        'username': username,
+        'email': email
+    })
+
+def logout_view(request):
+    logout(request)
+    messages.success(request, 'شما با موفقیت از حساب کاربری خود خارج شدید.')
+    return redirect('about')

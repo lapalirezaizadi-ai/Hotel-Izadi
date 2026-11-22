@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}ثبت‌نام مهمان جدید | هتل سنتی و هوشمند اصفهان{% endblock %}
+
+{% block content %}
+<div class="page-container" style="max-width: 480px; margin-top: 36px;">
+    <div class="mdui-card" style="border-radius: 16px; padding: 32px 28px; border: 1px solid #e2e8f0; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); background: #ffffff;">
+        <div style="text-align: center; margin-bottom: 24px;">
+            <div style="width: 52px; height: 52px; border-radius: 12px; background: #0f172a; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                <i class="mdui-icon material-icons" style="font-size: 28px; color: #38bdf8;">person_add</i>
+            </div>
+            <h1 style="font-size: 20px; font-weight: 800; margin: 0 0 6px; color: #0f172a;">ایجاد حساب کاربری مهمان</h1>
+            <p style="font-size: 13px; color: #64748b; margin: 0;">عضویت در پرتال خدمات هتل سنتی و هوشمند اصفهان</p>
+        </div>
+
+        {% if error %}
+            <div class="mdui-chip mdui-color-red-600 mdui-text-color-white" style="width: 100%; height: auto; padding: 10px 14px; border-radius: 8px; margin-bottom: 18px; display: flex; align-items: center; gap: 8px;">
+                <i class="mdui-icon material-icons" style="font-size: 18px;">error_outline</i>
+                <span style="font-size: 13px;">{{ error }}</span>
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+            {% if request.GET.next %}
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+            {% endif %}
+
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">نام و نام خانوادگی</label>
+                <input class="mdui-textfield-input" id="full_name" name="full_name" type="text" value="{{ full_name|default:'' }}" 
+                       autocomplete="name" placeholder="مثال: علی حسینی" required
+                       style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 14px;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">نام کاربری (انگلیسی)</label>
+                <input class="mdui-textfield-input is-ltr" id="username" name="username" type="text" value="{{ username|default:'' }}" 
+                       autocomplete="username" placeholder="مثال: alireza" required
+                       style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 14px;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">آدرس ایمیل</label>
+                <input class="mdui-textfield-input is-ltr" id="email" name="email" type="email" value="{{ email|default:'' }}" 
+                       autocomplete="email" placeholder="name@example.com" required
+                       style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 14px;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">رمز عبور (حداقل ۶ کاراکتر)</label>
+                <input class="mdui-textfield-input is-ltr" id="password" name="password" type="password" minlength="6" 
+                       autocomplete="new-password" required placeholder="••••••••"
+                       style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 14px;">
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label style="font-size: 12.5px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">تکرار رمز عبور</label>
+                <input class="mdui-textfield-input is-ltr" id="confirm_password" name="confirm_password" type="password" minlength="6" 
+                       autocomplete="new-password" required placeholder="••••••••"
+                       style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: 14px;">
+            </div>
+
+            <button type="submit" class="mdui-btn mdui-btn-raised mdui-ripple" style="width: 100%; height: 44px; font-weight: 800; font-size: 14px; background-color: #0f172a !important; color: #ffffff !important; border-radius: 8px;">
+                <i class="mdui-icon material-icons mdui-icon-right" style="color: #ffffff;">person_add</i>
+                ثبت‌نام در سامانه
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 24px; padding-top: 18px; border-top: 1px solid #f1f5f9; font-size: 13px; color: #64748b;">
+            قبلاً حساب کاربری داشته‌اید؟ 
+            <a href="{% url 'login' %}" style="font-weight: 700; color: #0284c7; text-decoration: none;">
+                ورود به حساب
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}هتل سنتی و هوشمند اصفهان{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'mdui/css/mdui.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="mdui-theme-primary-indigo mdui-theme-accent-blue">
+
+    <header class="site-header">
+        <nav class="site-nav">
+            <button class="mdui-btn mdui-btn-icon mdui-hidden-md-up" mdui-drawer="{target: '#mobile-drawer', swipe: true}">
+                <i class="mdui-icon material-icons">menu</i>
+            </button>
+
+            <a href="{% url 'about' %}" class="site-brand">
+                <div class="site-brand-logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C7.2 4.8 4 8.2 4 12.8V21H20V12.8C20 8.2 16.8 4.8 12 2Z" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 6.8C9.2 8.8 7.5 11.2 7.5 14.2V21H16.5V14.2C16.5 11.2 14.8 8.8 12 6.8Z" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="11" r="1.5" fill="#f59e0b"/>
+                        <path d="M10 21V16.5H14V21" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="site-brand-title">هتل سنتی و هوشمند اصفهان</div>
+                    <span class="site-brand-sub">اقامتگاه اصیل و پرتال خدمات مهمانان نصف جهان</span>
+                </div>
+            </a>
+
+            <div class="site-nav-links">
+                <a href="{% url 'about' %}" class="site-nav-link {% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'home' %}is-active{% endif %}">
+                    <i class="mdui-icon material-icons" style="font-size: 16px;">info</i>
+                    درباره ما
+                </a>
+                <a href="{% url 'contact' %}" class="site-nav-link {% if request.resolver_match.url_name == 'contact' %}is-active{% endif %}">
+                    <i class="mdui-icon material-icons" style="font-size: 16px;">headset_mic</i>
+                    تماس با ما
+                </a>
+            </div>
+
+            <div class="site-nav-actions">
+                {% if request.user.is_authenticated %}
+                    <span style="font-size: 13px; font-weight: 700; color: #0f172a;">
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </span>
+                    <a href="{% url 'logout' %}" class="btn-login" style="color: #dc2626 !important; border-color: #fecaca;">
+                        <i class="mdui-icon material-icons" style="font-size: 16px; color: #dc2626;">exit_to_app</i>
+                        خروج
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn-login {% if request.resolver_match.url_name == 'login' %}is-active{% endif %}">
+                        <i class="mdui-icon material-icons" style="font-size: 16px;">vpn_key</i>
+                        ورود
+                    </a>
+                    <a href="{% url 'register' %}" class="btn-register">
+                        <i class="mdui-icon material-icons" style="font-size: 16px; color: #fff;">person_add</i>
+                        ثبت‌نام
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <div class="mdui-drawer mdui-drawer-right mdui-drawer-close" id="mobile-drawer" style="text-align: right;">
+        <div style="padding: 24px 16px; background-color: #0f172a; color: #ffffff;">
+            <div style="font-weight: 800; font-size: 16px; margin-bottom: 4px;">هتل سنتی و هوشمند اصفهان</div>
+            <div style="font-size: 12px; color: #94a3b8;">پرتال جامع خدمات مهمانان</div>
+            {% if request.user.is_authenticated %}
+                <div style="margin-top: 10px; font-size: 13px; color: #38bdf8;">
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </div>
+            {% endif %}
+        </div>
+        <ul class="mdui-list">
+            <a href="{% url 'about' %}" class="mdui-list-item mdui-ripple">
+                <i class="mdui-list-item-icon mdui-icon material-icons">info</i>
+                <div class="mdui-list-item-content">درباره ما</div>
+            </a>
+            <a href="{% url 'contact' %}" class="mdui-list-item mdui-ripple">
+                <i class="mdui-list-item-icon mdui-icon material-icons">headset_mic</i>
+                <div class="mdui-list-item-content">تماس با ما</div>
+            </a>
+            <li class="mdui-divider"></li>
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="mdui-list-item mdui-ripple mdui-text-color-red">
+                    <i class="mdui-list-item-icon mdui-icon material-icons mdui-text-color-red">exit_to_app</i>
+                    <div class="mdui-list-item-content">خروج از حساب</div>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="mdui-list-item mdui-ripple">
+                    <i class="mdui-list-item-icon mdui-icon material-icons">vpn_key</i>
+                    <div class="mdui-list-item-content">ورود به حساب</div>
+                </a>
+                <a href="{% url 'register' %}" class="mdui-list-item mdui-ripple">
+                    <i class="mdui-list-item-icon mdui-icon material-icons">person_add</i>
+                    <div class="mdui-list-item-content">ثبت‌نام کاربر جدید</div>
+                </a>
+            {% endif %}
+        </ul>
+    </div>
+
+    {% if messages %}
+    <div style="max-width: 1140px; margin: 16px auto 0; padding: 0 16px;">
+        {% for message in messages %}
+            <div class="mdui-chip {% if message.tags == 'error' %}mdui-color-red-600{% elif message.tags == 'success' %}mdui-color-green-600{% else %}mdui-color-indigo-600{% endif %} mdui-text-color-white" style="width: 100%; height: auto; padding: 10px 16px; border-radius: 8px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <i class="mdui-icon material-icons" style="font-size: 20px;">
+                        {% if message.tags == 'error' %}error{% elif message.tags == 'success' %}check_circle{% else %}info{% endif %}
+                    </i>
+                    <span style="font-size: 13.5px; font-weight: 500;">{{ message }}</span>
+                </div>
+                <button class="mdui-btn mdui-btn-icon mdui-btn-dense" onclick="this.parentElement.style.display='none';">
+                    <i class="mdui-icon material-icons" style="color: #ffffff; font-size: 18px;">close</i>
+                </button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div style="max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; padding-bottom: 28px; border-bottom: 1px solid #1e293b;">
+            <div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 32px; height: 32px; border-radius: 6px; background: #0284c7; display: flex; align-items: center; justify-content: center;">
+                        <i class="mdui-icon material-icons" style="color: #ffffff; font-size: 18px;">hotel</i>
+                    </div>
+                    <strong style="color: #ffffff; font-size: 15px;">هتل سنتی و هوشمند اصفهان</strong>
+                </div>
+                <p style="font-size: 13px; line-height: 1.8; margin: 0; color: #94a3b8;">
+                    تلفیق اصالت معماری دوران صفویه با امکانات نسل جدید هتلداری و خدمات دیجیتال مهمانان در قلب تاریخی نصف جهان.
+                </p>
+            </div>
+
+            <div>
+                <h4 style="color: #ffffff; font-size: 14px; font-weight: 700; margin: 0 0 12px;">بخش‌های اصلی</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                    <li><a href="{% url 'about' %}">درباره ما و رسالت هتل</a></li>
+                    <li><a href="{% url 'contact' %}">اطلاعات تماس و نشانی</a></li>
+                    <li><a href="{% url 'login' %}">ورود به حساب کاربری</a></li>
+                    <li><a href="{% url 'register' %}">ثبت‌نام مهمان جدید</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="color: #ffffff; font-size: 14px; font-weight: 700; margin: 0 0 12px;">ارتباط با پذیرش</h4>
+                <div style="font-size: 13px; line-height: 2; color: #94a3b8;">
+                    <div><i class="mdui-icon material-icons" style="font-size: 16px; vertical-align: middle;">location_on</i> اصفهان، خیابان چهارباغ عباسی، مجاور میدان نقش جهان</div>
+                    <div><i class="mdui-icon material-icons" style="font-size: 16px; vertical-align: middle;">phone</i> تلفن: ۰۳۱-۳۲۲۲۴۴۵۵</div>
+                    <div><i class="mdui-icon material-icons" style="font-size: 16px; vertical-align: middle;">email</i> ایمیل: info@isfahanhotel.ir</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width: 1140px; margin: 16px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748b;">
+            <span>تمامی حقوق متعلق به سامانه رزرواسیون هتل اصفهان می‌باشد.</span>
+        </div>
+    </footer>
+
+    <script src="{% static 'mdui/js/mdui.min.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
