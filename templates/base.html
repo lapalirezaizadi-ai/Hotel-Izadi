@@ -7,6 +7,7 @@
     <title>{% block title %}هتل سنتی و هوشمند اصفهان{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'mdui/css/mdui.min.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'swiper/swiper-bundle.min.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
 <body class="mdui-theme-primary-indigo mdui-theme-accent-blue">
@@ -17,7 +18,7 @@
                 <i class="mdui-icon material-icons">menu</i>
             </button>
 
-            <a href="{% url 'about' %}" class="site-brand">
+            <a href="{% url 'home' %}" class="site-brand">
                 <div class="site-brand-logo">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M12 2C7.2 4.8 4 8.2 4 12.8V21H20V12.8C20 8.2 16.8 4.8 12 2Z" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -33,7 +34,11 @@
             </a>
 
             <div class="site-nav-links">
-                <a href="{% url 'about' %}" class="site-nav-link {% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'home' %}is-active{% endif %}">
+                <a href="{% url 'home' %}" class="site-nav-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">
+                    <i class="mdui-icon material-icons" style="font-size: 16px;">home</i>
+                    صفحه اصلی
+                </a>
+                <a href="{% url 'about' %}" class="site-nav-link {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}">
                     <i class="mdui-icon material-icons" style="font-size: 16px;">info</i>
                     درباره ما
                 </a>
@@ -77,6 +82,10 @@
             {% endif %}
         </div>
         <ul class="mdui-list">
+            <a href="{% url 'home' %}" class="mdui-list-item mdui-ripple">
+                <i class="mdui-list-item-icon mdui-icon material-icons">home</i>
+                <div class="mdui-list-item-content">صفحه اصلی</div>
+            </a>
             <a href="{% url 'about' %}" class="mdui-list-item mdui-ripple">
                 <i class="mdui-list-item-icon mdui-icon material-icons">info</i>
                 <div class="mdui-list-item-content">درباره ما</div>
@@ -143,6 +152,7 @@
             <div>
                 <h4 style="color: #ffffff; font-size: 14px; font-weight: 700; margin: 0 0 12px;">بخش‌های اصلی</h4>
                 <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                    <li><a href="{% url 'home' %}">صفحه اصلی و اسلایدر اتاق‌ها</a></li>
                     <li><a href="{% url 'about' %}">درباره ما و رسالت هتل</a></li>
                     <li><a href="{% url 'contact' %}">اطلاعات تماس و نشانی</a></li>
                     <li><a href="{% url 'login' %}">ورود به حساب کاربری</a></li>
@@ -162,10 +172,12 @@
 
         <div style="max-width: 1140px; margin: 16px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748b;">
             <span>تمامی حقوق متعلق به سامانه رزرواسیون هتل اصفهان می‌باشد.</span>
+            <span>طراحی شده با کتابخانه MDUI و Swiper.js</span>
         </div>
     </footer>
 
     <script src="{% static 'mdui/js/mdui.min.js' %}"></script>
+    <script src="{% static 'swiper/swiper-bundle.min.js' %}"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

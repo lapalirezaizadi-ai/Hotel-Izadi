@@ -2,7 +2,11 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import Contact, Product
+from .models import Contact, Product, Room
+
+def home_view(request):
+    rooms = Room.objects.filter(is_available=True).order_by('id')
+    return render(request, 'home.html', {'rooms': rooms})
 
 def about_view(request):
     products = Product.objects.filter(is_available=True)
@@ -32,7 +36,7 @@ def contact_view(request):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('about')
+        return redirect('home')
 
     error = None
     username_input = ''
@@ -57,7 +61,7 @@ def login_view(request):
                 next_url = request.POST.get('next') or request.GET.get('next')
                 if next_url:
                     return redirect(next_url)
-                return redirect('about')
+                return redirect('home')
             else:
                 error = 'نام کاربری یا رمز عبور اشتباه است.'
 
@@ -68,7 +72,7 @@ def login_view(request):
 
 def register_view(request):
     if request.user.is_authenticated:
-        return redirect('about')
+        return redirect('home')
 
     error = None
     full_name = ''
@@ -106,7 +110,7 @@ def register_view(request):
             )
             login(request, user)
             messages.success(request, f'ثبت‌نام شما با موفقیت انجام شد. خوش آمدید، {full_name} عزیز.')
-            return redirect('about')
+            return redirect('home')
 
     return render(request, 'register.html', {
         'error': error,
@@ -118,4 +122,4 @@ def register_view(request):
 def logout_view(request):
     logout(request)
     messages.success(request, 'شما با موفقیت از حساب کاربری خود خارج شدید.')
-    return redirect('about')
+    return redirect('home')

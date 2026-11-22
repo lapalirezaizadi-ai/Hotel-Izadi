@@ -1,5 +1,11 @@
 from django.contrib import admin
-from .models import Contact, Product
+from .models import Contact, Product, Room
+
+@admin.register(Room)
+class RoomAdmin(admin.ModelAdmin):
+    list_display = ('name', 'room_type', 'price', 'capacity', 'is_available', 'created_at')
+    list_filter = ('is_available', 'capacity')
+    search_fields = ('name', 'description')
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
