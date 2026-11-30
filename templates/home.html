@@ -38,8 +38,8 @@
                 مشاهده و انتخاب آنلاین واحدهای اقامتی از دیتابیس هتل با اسلایدر اختصاصی
             </p>
         </div>
-        <a href="{% url 'contact' %}" style="font-size: 13px; font-weight: 700; color: #0284c7; text-decoration: none;">
-            استعلام ظرفیت خالی &larr;
+        <a href="{% url 'product_list' %}" style="font-size: 13px; font-weight: 700; color: #0284c7; text-decoration: none;">
+            مشاهده همه اتاق‌ها و محصولات &larr;
         </a>
     </div>
 
@@ -48,16 +48,18 @@
             {% for room in rooms %}
             <div class="swiper-slide">
                 <div class="room-slide-card">
-                    <div class="room-slide-media">
+                    <a href="{% url 'product_detail' room.id %}" class="room-slide-media" style="display: block;">
                         <img src="{% static room.image %}" alt="{{ room.name }}">
                         <div class="room-slide-badge">
                             <i class="mdui-icon material-icons" style="font-size: 14px;">people</i>
                             ظرفیت {{ room.capacity }} نفر
                         </div>
-                    </div>
+                    </a>
                     <div class="room-slide-body">
                         <div style="font-size: 11px; font-weight: 700; color: #f59e0b; margin-bottom: 4px;">{{ room.room_type }}</div>
-                        <h3 class="room-slide-title">{{ room.name }}</h3>
+                        <h3 class="room-slide-title">
+                            <a href="{% url 'product_detail' room.id %}" style="color: #0f172a; text-decoration: none;">{{ room.name }}</a>
+                        </h3>
                         <p class="room-slide-desc">{{ room.description }}</p>
                         <div style="font-size: 11.5px; color: #475569; margin-bottom: 14px; background: #f8fafc; padding: 6px 10px; border-radius: 6px; border: 1px solid #e2e8f0;">
                             <i class="mdui-icon material-icons" style="font-size: 13px; vertical-align: middle; color: #10b981;">check</i>
@@ -68,8 +70,8 @@
                                 <span style="font-size: 11px; color: #64748b; display: block;">قیمت هر شب</span>
                                 <span class="room-slide-price">{{ room.price }} تومان</span>
                             </div>
-                            <a href="{% url 'contact' %}" class="btn-register" style="height: 34px; padding: 0 14px; font-size: 12px;">
-                                رزرو واحد
+                            <a href="{% url 'product_detail' room.id %}" class="btn-register" style="height: 34px; padding: 0 14px; font-size: 12px;">
+                                مشاهده جزئیات
                             </a>
                         </div>
                     </div>

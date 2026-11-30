@@ -2,18 +2,18 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
-from .models import Contact, Product, Room
+from .models import Contact, Product
 
 def home_view(request):
-    rooms = Room.objects.filter(is_available=True).order_by('id')
+    rooms = Product.objects.filter(is_available=True).order_by('id')
     return render(request, 'home.html', {'rooms': rooms})
 
 def about_view(request):
-    products = Product.objects.filter(is_available=True).order_by('-id')[:6]
+    products = Product.objects.filter(is_available=True).order_by('id')[:6]
     return render(request, 'about.html', {'products': products})
 
 def product_list_view(request):
-    products = Product.objects.all().order_by('-id')
+    products = Product.objects.all().order_by('id')
     query = request.GET.get('q', '').strip()
     if query:
         products = products.filter(name__icontains=query)
