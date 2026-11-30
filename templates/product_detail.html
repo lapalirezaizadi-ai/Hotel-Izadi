@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} | کاتالوگ محصولات هتل اصفهان{% endblock %}
+
+{% block content %}
+<div class="page-container" style="max-width: 960px;">
+
+    <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #64748b;">
+        <a href="{% url 'home' %}" style="color: #475569; text-decoration: none;">صفحه اصلی</a>
+        <span>/</span>
+        <a href="{% url 'product_list' %}" style="color: #475569; text-decoration: none;">کاتالوگ محصولات</a>
+        <span>/</span>
+        <span style="color: #0f172a; font-weight: 700;">{{ product.name }}</span>
+    </div>
+
+    <div class="mdui-card" style="border-radius: 16px; padding: 32px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06); margin-bottom: 36px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #f1f5f9;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <span style="font-size: 12px; font-weight: 700; color: #475569; background: #f1f5f9; padding: 4px 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    شناسه محصول: #{{ product.id }}
+                </span>
+                {% if product.is_available and product.stock > 0 %}
+                    <span style="font-size: 12px; font-weight: 700; color: #047857; background: #d1fae5; padding: 4px 12px; border-radius: 9999px;">
+                        موجود و قابل ارائه
+                    </span>
+                {% else %}
+                    <span style="font-size: 12px; font-weight: 700; color: #b91c1c; background: #fee2e2; padding: 4px 12px; border-radius: 9999px;">
+                        در حال حاضر ناموجود
+                    </span>
+                {% endif %}
+            </div>
+            <span style="font-size: 12.5px; color: #64748b;">
+                تاریخ ثبت در سامانه: {{ product.created_at|date:"Y/m/d" }}
+            </span>
+        </div>
+
+        <h1 style="font-size: 24px; font-weight: 800; color: #0f172a; margin: 0 0 16px; line-height: 1.5;">
+            {{ product.name }}
+        </h1>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+            <h2 style="font-size: 14px; font-weight: 700; color: #334155; margin: 0 0 10px;">توضیحات و مشخصات کامل</h2>
+            <div style="font-size: 14px; color: #475569; line-height: 1.9;">
+                {% if product.description %}
+                    {{ product.description|linebreaks }}
+                {% else %}
+                    توضیحاتی برای این محصول ثبت نشده است.
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px;">
+            <div style="background: #0f172a; color: #ffffff; border-radius: 12px; padding: 18px 20px;">
+                <span style="font-size: 12px; color: #94a3b8; display: block; margin-bottom: 4px;">قیمت مصوب</span>
+                <strong style="font-size: 20px; font-weight: 800; color: #fbbf24;">{{ product.price }} تومان</strong>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
+                <span style="font-size: 12px; color: #64748b; display: block; margin-bottom: 4px;">تعداد موجودی</span>
+                <strong style="font-size: 20px; font-weight: 800; color: #0f172a;">{{ product.stock }} عدد</strong>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
+                <span style="font-size: 12px; color: #64748b; display: block; margin-bottom: 4px;">وضعیت عرضه</span>
+                <strong style="font-size: 16px; font-weight: 700; color: {% if product.is_available %}#047857{% else %}#b91c1c{% endif %};">
+                    {% if product.is_available %}فعال در کاتالوگ{% else %}غیرفعال{% endif %}
+                </strong>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <a href="{% url 'contact' %}" class="btn-register" style="height: 44px; padding: 0 24px; font-size: 14px;">
+                <i class="mdui-icon material-icons" style="font-size: 18px; color: #ffffff;">headset_mic</i>
+                سفارش و هماهنگی با پذیرش
+            </a>
+            <a href="{% url 'product_list' %}" class="btn-login" style="height: 44px; padding: 0 20px; font-size: 13.5px;">
+                <i class="mdui-icon material-icons" style="font-size: 18px;">arrow_forward</i>
+                بازگشت به کاتالوگ محصولات
+            </a>
+        </div>
+    </div>
+
+    {% if related_products %}
+    <div>
+        <h2 style="font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 18px;">سایر محصولات هتل</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+            {% for item in related_products %}
+            <div class="mdui-card" style="border-radius: 12px; padding: 18px; border: 1px solid #e2e8f0; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size: 15px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">{{ item.name }}</h3>
+                    <p style="font-size: 12.5px; color: #64748b; margin: 0 0 14px; line-height: 1.7;">{{ item.description|truncatewords:14 }}</p>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f5f9; padding-top: 10px;">
+                    <span style="font-size: 13.5px; font-weight: 800; color: #0284c7;">{{ item.price }} تومان</span>
+                    <a href="{% url 'product_detail' item.id %}" style="font-size: 12.5px; font-weight: 700; color: #0f172a; text-decoration: none;">
+                        مشاهده &larr;
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

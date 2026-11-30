@@ -171,17 +171,26 @@
 
     {% if products %}
     <div style="margin-bottom: 36px;">
-        <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0 0 20px;">
-            محصولات و پکیج‌های اقامتی هتل
-        </h2>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+            <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0;">
+                محصولات و پکیج‌های اقامتی هتل
+            </h2>
+            <a href="{% url 'product_list' %}" style="font-size: 13px; font-weight: 700; color: #0284c7; text-decoration: none;">
+                مشاهده کاتالوگ کامل &larr;
+            </a>
+        </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
             {% for product in products %}
-            <div class="mdui-card" style="border-radius: 14px; padding: 22px; border: 1px solid #e2e8f0; background: #ffffff;">
-                <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 8px;">{{ product.name }}</h3>
-                <p style="font-size: 13px; color: #64748b; line-height: 1.7; margin: 0 0 16px;">{{ product.description }}</p>
+            <div class="mdui-card" style="border-radius: 14px; padding: 22px; border: 1px solid #e2e8f0; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 8px;">
+                        <a href="{% url 'product_detail' product.id %}" style="color: #0f172a; text-decoration: none;">{{ product.name }}</a>
+                    </h3>
+                    <p style="font-size: 13px; color: #64748b; line-height: 1.7; margin: 0 0 16px;">{{ product.description }}</p>
+                </div>
                 <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #f1f5f9; padding-top: 12px;">
                     <span style="font-size: 14px; font-weight: 800; color: #0284c7;">{{ product.price }} تومان</span>
-                    <span class="mdui-chip" style="height: 26px; line-height: 26px; font-size: 11px;">موجودی: {{ product.stock }}</span>
+                    <a href="{% url 'product_detail' product.id %}" class="mdui-chip" style="height: 26px; line-height: 26px; font-size: 11px; text-decoration: none; color: #0f172a;">مشاهده جزئیات</a>
                 </div>
             </div>
             {% endfor %}
